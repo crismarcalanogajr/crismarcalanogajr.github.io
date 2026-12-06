@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crismar Calanoga Jr · Automation and content systems</title>
+<meta name="description" content="Crismar Calanoga Jr builds CRM automations and AI content systems for real estate marketing. Based in Baguio, Philippines, available for remote work.">
+<meta property="og:title" content="Crismar Calanoga Jr · Automation and content systems">
+<meta property="og:description" content="CRM workflows, email nurture and an AI content engine with a human review step.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Manrope:wght@500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/*
+VOICE   plain, specific, a builder's notebook: graph paper, selection boxes, torn edges
+IDEA    the portfolio behaves like a designer's canvas pinned to graph paper
+PICTURE cut-out headshot inside a selection box, with a Powder Blue sticker behind it
+COLOUR  winter palette: Snow paper, Midnight ink and bands, Powder and Steel accents
+TYPE    Anton display, Manrope text, DM Mono labels, Caveat for a few hand notes
+*/
+:root {
+  --midnight: #19213B; --steel: #667490; --powder: #A3B9CD; --mist: #D5E0EF; --snow: #F5F6FA; --steel-ink: #55617C;
+  --display: "Anton", "Arial Narrow", sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --hand: "Caveat", "Comic Sans MS", cursive;
+  --radius-sm: 8px; --radius-md: 16px;
+  --wrap: min(1160px, 100% - 48px);
+  --tear: polygon(0% 100%, 0% 55%, 1.8% 29%, 4.3% 23%, 6.6% 45%, 7.9% 56%, 9.2% 50%, 10.6% 25%, 12.6% 79%, 14% 35%, 16.5% 88%, 18.9% 47%, 22% 21%, 24.9% 39%, 26.4% 27%, 28.2% 78%, 29.8% 61%, 32.3% 46%, 34.6% 23%, 35.9% 33%, 38.4% 50%, 40.3% 61%, 42.4% 40%, 45.2% 70%, 46.9% 61%, 49.1% 83%, 51.8% 39%, 54.9% 27%, 57% 74%, 58.5% 54%, 59.7% 67%, 62.5% 60%, 65.4% 41%, 68% 62%, 70.4% 52%, 73.3% 88%, 75.4% 67%, 76.7% 70%, 79.2% 91%, 82.1% 39%, 84% 67%, 85.3% 52%, 86.8% 27%, 88.1% 75%, 89.6% 36%, 91.6% 82%, 92.9% 51%, 95.2% 83%, 98.1% 82%, 99.8% 49%, 100% 83%, 100% 100%);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--snow); color: var(--midnight); font-family: var(--sans); font-weight: 500; font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--midnight); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--powder); }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--midnight); color: var(--snow); padding: 10px 16px; border-radius: var(--radius-sm); z-index: 10; }
+.skip:focus { top: 16px; }
+[hidden] { display: none !important; }
+
+/* grounds */
+.paper { background-color: var(--snow); background-image: linear-gradient(rgba(102,116,144,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(102,116,144,.11) 1px, transparent 1px); background-size: 32px 32px; }
+.dark { background-color: var(--midnight); color: var(--snow); background-image: linear-gradient(rgba(163,185,205,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(163,185,205,.07) 1px, transparent 1px); background-size: 32px 32px; }
+.torn { position: relative; }
+.torn::before { content: ""; position: absolute; left: 0; right: 0; top: -21px; height: 22px; background: var(--midnight); clip-path: var(--tear); }
+.torn-bottom::after { content: ""; position: absolute; left: 0; right: 0; bottom: -21px; height: 22px; background: var(--midnight); clip-path: var(--tear); transform: scale(-1, -1); z-index: 1; }
+
+/* type roles */
+.label { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel-ink); }
+.label::after { content: ""; width: 72px; height: 1px; background: var(--steel); flex: none; }
+.dark .label { color: var(--powder); }
+.dark .label::after { background: var(--powder); }
+.label.plain::after { display: none; }
+.headline { font-weight: 500; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.92; }
+.pull { font-weight: 700; font-size: 20px; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; }
+.sub { font-family: var(--mono); font-size: 15px; letter-spacing: 0.04em; line-height: 1.5; }
+.hand { font-family: var(--hand); font-weight: 500; font-size: 26px; line-height: 1.1; color: var(--steel-ink); }
+.corners { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel-ink); }
+.dark .corners { color: var(--powder); }
+
+/* selection box, like an object picked on a design canvas */
+.sel { position: relative; display: inline-block; }
+.sel::before { content: ""; position: absolute; inset: -10px; border: 1.5px solid var(--steel); pointer-events: none; }
+.sel::after { content: ""; position: absolute; inset: -14.5px; pointer-events: none;
+  background:
+    linear-gradient(var(--snow), var(--snow)) 1.5px 1.5px / 6px 6px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) 50% 1.5px / 6px 6px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) calc(100% - 1.5px) 1.5px / 6px 6px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) 1.5px 50% / 6px 6px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) calc(100% - 1.5px) 50% / 6px 6px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) 1.5px calc(100% - 1.5px) / 6px 6px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) 50% calc(100% - 1.5px) / 6px 6px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) calc(100% - 1.5px) calc(100% - 1.5px) / 6px 6px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 0 0 / 9px 9px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 50% 0 / 9px 9px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 100% 0 / 9px 9px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 0 50% / 9px 9px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 100% 50% / 9px 9px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 0 100% / 9px 9px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 50% 100% / 9px 9px no-repeat,
+    linear-gradient(var(--steel), var(--steel)) 100% 100% / 9px 9px no-repeat; }
+.word.sel { padding: 0 6px; margin: 0 10px; }
+.word.sel::before { inset: -2px -2px; }
+.word.sel::after { inset: -6.5px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid currentColor; border-radius: var(--radius-sm); font-family: var(--sans); font-weight: 700; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; background: transparent; color: var(--midnight); cursor: pointer; transition: background-color .15s, color .15s; }
+.btn:hover { background: var(--midnight); color: var(--snow); }
+.dark .btn { color: var(--snow); }
+.dark .btn:hover { background: var(--snow); color: var(--midnight); }
+
+/* top bar */
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; border-bottom: 1px solid var(--midnight); }
+.brand { font-family: var(--display); font-size: 26px; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: 2px; overflow-x: auto; }
+.nav a { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 12px 10px; white-space: nowrap; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* hero */
+.hero { padding: 28px 0 88px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 72px; align-items: center; margin: 56px 0 64px; }
+.hero-text { display: flex; flex-direction: column; gap: 28px; }
+.hero .giant { font-size: clamp(64px, 10.4vw, 150px); color: var(--midnight); }
+.hero h1 { font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; letter-spacing: -0.01em; max-width: 680px; }
+.hero .pitch { color: var(--steel-ink); max-width: 640px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.shot { position: relative; justify-self: center; width: min(100%, 380px); aspect-ratio: 4 / 5; }
+.shot .halo { position: absolute; left: 3%; right: 3%; top: 1%; height: 72%; background: var(--powder); clip-path: polygon(50% 0.2%, 61.1% 12.2%, 74.8% 11.4%, 80% 24%, 92% 30.8%, 90.4% 44.2%, 97.5% 56.8%, 86.2% 66.5%, 84% 79.5%, 71.9% 84.1%, 63.2% 94.9%, 50% 91.1%, 36% 97.7%, 27.5% 85.1%, 14% 81.2%, 12.4% 67.2%, 2.1% 56.9%, 11.5% 44.5%, 5% 29.4%, 18.2% 22.5%, 23.3% 8.5%, 38.1% 9.6%); }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.shot .dim { position: absolute; left: 50%; bottom: -52px; transform: translateX(-50%); background: var(--midnight); color: var(--snow); font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
+.shot .note { position: absolute; left: -132px; top: 24%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; transform: rotate(-6deg); }
+.shot .note svg { width: 70px; height: 34px; color: var(--steel-ink); }
+
+/* showcase band: what I do, scrolling behind the cut-out headshot */
+.showcase { position: relative; height: clamp(440px, 46vw, 640px); overflow: hidden; }
+.showcase .spin-row { position: absolute; left: -12%; right: -12%; top: 47%; transform: translateY(-50%) rotate(-5deg); z-index: 0; }
+.showcase .marquee-track { animation-duration: 50s; }
+.spin { display: flex; align-items: center; gap: 0.32em; padding: 0 0.32em 0 0; margin: 0; list-style: none; flex: none; font-family: var(--display); font-size: clamp(84px, 12vw, 176px); line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; color: var(--mist); white-space: nowrap; }
+.spin svg { width: 0.5em; height: 0.5em; color: var(--powder); flex: none; }
+.showcase .cutout { position: absolute; left: 50%; bottom: -1%; height: 95%; width: auto; max-width: none; transform: translateX(-50%); z-index: 2; }
+.tear-wrap { position: absolute; left: 0; right: 0; pointer-events: none; }
+.tear-wrap.top { top: 0; z-index: 1; filter: drop-shadow(0 5px 6px rgba(0,0,0,.35)); }
+.tear-wrap.bottom { bottom: 0; z-index: 3; filter: drop-shadow(0 -5px 6px rgba(0,0,0,.35)); }
+.tear { height: clamp(56px, 7vw, 92px); background-color: var(--snow); background-image: linear-gradient(rgba(102,116,144,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(102,116,144,.11) 1px, transparent 1px); background-size: 32px 32px; }
+.tear-wrap.top .tear { clip-path: polygon(0 0, 100% 0, 100.0% 57%, 98.6% 62%, 97.1% 58%, 95.7% 71%, 94.3% 59%, 92.9% 61%, 91.4% 63%, 90.0% 60%, 88.6% 71%, 87.1% 75%, 85.7% 63%, 84.3% 59%, 82.9% 64%, 81.4% 75%, 80.0% 74%, 78.6% 67%, 77.1% 77%, 75.7% 91%, 74.3% 85%, 72.9% 96%, 71.4% 85%, 70.0% 83%, 68.6% 99%, 67.1% 100%, 65.7% 88%, 64.3% 93%, 62.9% 82%, 61.4% 84%, 60.0% 68%, 58.6% 67%, 57.1% 62%, 55.7% 60%, 54.3% 65%, 52.9% 65%, 51.4% 67%, 50.0% 66%, 48.6% 53%, 47.1% 57%, 45.7% 61%, 44.3% 59%, 42.9% 61%, 41.4% 58%, 40.0% 63%, 38.6% 54%, 37.1% 52%, 35.7% 41%, 34.3% 41%, 32.9% 37%, 31.4% 31%, 30.0% 36%, 28.6% 25%, 27.1% 26%, 25.7% 34%, 24.3% 35%, 22.9% 42%, 21.4% 45%, 20.0% 32%, 18.6% 47%, 17.1% 54%, 15.7% 45%, 14.3% 53%, 12.9% 52%, 11.4% 68%, 10.0% 67%, 8.6% 66%, 7.1% 60%, 5.7% 67%, 4.3% 65%, 2.9% 64%, 1.4% 72%, 0.0% 66%); }
+.tear-wrap.bottom .tear { clip-path: polygon(0.0% 7%, 1.4% 19%, 2.9% 12%, 4.3% 24%, 5.7% 21%, 7.1% 27%, 8.6% 28%, 10.0% 17%, 11.4% 21%, 12.9% 30%, 14.3% 20%, 15.7% 31%, 17.1% 27%, 18.6% 17%, 20.0% 20%, 21.4% 30%, 22.9% 14%, 24.3% 29%, 25.7% 31%, 27.1% 24%, 28.6% 36%, 30.0% 41%, 31.4% 50%, 32.9% 54%, 34.3% 50%, 35.7% 61%, 37.1% 58%, 38.6% 65%, 40.0% 65%, 41.4% 56%, 42.9% 65%, 44.3% 62%, 45.7% 55%, 47.1% 65%, 48.6% 63%, 50.0% 47%, 51.4% 46%, 52.9% 55%, 54.3% 55%, 55.7% 45%, 57.1% 42%, 58.6% 56%, 60.0% 44%, 61.4% 46%, 62.9% 52%, 64.3% 56%, 65.7% 61%, 67.1% 61%, 68.6% 42%, 70.0% 53%, 71.4% 40%, 72.9% 44%, 74.3% 29%, 75.7% 28%, 77.1% 29%, 78.6% 27%, 80.0% 13%, 81.4% 22%, 82.9% 18%, 84.3% 11%, 85.7% 6%, 87.1% 11%, 88.6% 19%, 90.0% 10%, 91.4% 25%, 92.9% 30%, 94.3% 28%, 95.7% 26%, 97.1% 34%, 98.6% 32%, 100.0% 28%, 100% 100%, 0 100%); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* marquee shared */
+.marquee { overflow: hidden; }
+.fade { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; will-change: transform; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track, html.motion-paused .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* tools strip */
+.tools-band { padding: 72px 0 64px; }
+.tools-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.pause-btn { min-height: 44px; padding: 0 16px; font-size: 12px; }
+.tool-list { display: flex; gap: 16px; padding: 0 16px 0 0; margin: 0; list-style: none; flex: none; }
+.tool { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--mist); border-radius: var(--radius-md); white-space: nowrap; }
+.tool .cat { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel-ink); text-align: center; }
+.logo-plate { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; background: #fff; border-radius: var(--radius-sm); }
+.logo-plate img { width: auto; max-width: none; display: block; }
+.logo-plate .name { font-weight: 700; font-size: 18px; letter-spacing: 0.02em; color: var(--midnight); }
+
+/* sections */
+section.block { padding: 96px 0; }
+.section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; max-width: 760px; }
+.section-head p { color: var(--steel-ink); }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 64px; align-items: start; }
+.about-grid .bio { display: flex; flex-direction: column; gap: 20px; max-width: 680px; }
+.about-grid .bio .display { font-size: clamp(44px, 5vw, 64px); }
+.facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--midnight); }
+.facts li { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--midnight); }
+.facts .k { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel-ink); }
+
+/* services */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { background: var(--mist); border-radius: var(--radius-md); padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.card .num { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--steel); }
+
+/* title card */
+.title-card { padding: 72px 0 80px; margin-top: 22px; }
+.title-card .display { font-size: clamp(72px, 15vw, 210px); color: var(--powder); text-align: center; margin: 48px 0; }
+.title-card .display .sel::before { border-color: var(--snow); }
+
+/* projects: ruled specimen grid */
+.ruled { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--midnight); border-left: 1px solid var(--midnight); }
+.ruled > article { border-right: 1px solid var(--midnight); border-bottom: 1px solid var(--midnight); padding: 40px; display: flex; flex-direction: column; gap: 16px; background: rgba(245,246,250,.6); }
+.project h3 { font-weight: 500; font-size: 28px; line-height: 1.2; }
+.ruled > article.feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; background: var(--midnight); color: var(--snow); padding: 48px; }
+.feature .label { color: var(--powder); }
+.feature .label::after { background: var(--powder); }
+.feature p, .feature li { color: var(--mist); }
+.feature h3 { font-size: clamp(28px, 3vw, 36px); }
+.feature .col { display: flex; flex-direction: column; gap: 16px; }
+.built { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.built li::marker { color: var(--powder); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.tags li { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; padding: 4px 12px; border: 1px solid var(--steel); border-radius: 999px; }
+.feature .tags li { border-color: var(--powder); color: var(--mist); }
+.status { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; line-height: 1.5; color: var(--steel-ink); margin-top: auto; }
+.status b { font-weight: 500; letter-spacing: 0.14em; color: var(--midnight); margin-right: 8px; }
+.feature .status { color: var(--powder); }
+.feature .status b { color: var(--snow); }
+
+/* content engine gallery */
+.engine-gallery { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 24px; border-top: 1px solid rgba(163,185,205,.35); padding-top: 40px; margin-top: 8px; }
+.eg-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.eg-note { font-family: var(--hand); font-size: 24px; color: var(--powder); }
+.app-shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.app-shot a { display: block; border: 1px solid rgba(163,185,205,.45); border-top: 0; border-radius: 0 0 10px 10px; overflow: hidden; }
+.app-shot .win { display: flex; gap: 6px; padding: 9px 12px; background: #10162a; border: 1px solid rgba(163,185,205,.45); border-bottom: 0; border-radius: 10px 10px 0 0; }
+.app-shot .win span { width: 9px; height: 9px; border-radius: 50%; background: var(--steel); }
+.app-shot figcaption, .reel-frame figcaption, .strip-cap { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; color: var(--powder); }
+.app-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.made { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: start; }
+.reel-frame { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.reel-frame video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 26px; border: 6px solid #0d1222; background: #0d1222; }
+.strips { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.strip-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+.strip a { flex: 0 0 auto; width: 120px; scroll-snap-align: start; border-radius: 6px; overflow: hidden; }
+.strip img { width: 100%; height: auto; display: block; }
+
+/* figures: paper prints with tape, and polaroids */
+.figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.print { position: relative; display: block; background: #fff; padding: 14px; border-radius: 4px; box-shadow: 0 1px 0 rgba(25,33,59,.12), 0 10px 24px -14px rgba(25,33,59,.35); }
+.print::before { content: ""; position: absolute; top: -12px; left: 50%; width: 120px; height: 26px; transform: translateX(-50%) rotate(-2deg); background: rgba(213,224,239,.85); }
+.print img { border-radius: 2px; }
+.figure figcaption { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; }
+.figure figcaption span { color: var(--steel-ink); }
+.stack-figs { display: flex; flex-direction: column; gap: 56px; }
+.polaroids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 16px 8px 0; }
+.polaroid { margin: 0; background: #fff; padding: 12px 12px 18px; box-shadow: 0 1px 0 rgba(25,33,59,.12), 0 14px 28px -16px rgba(25,33,59,.4); transition: transform .2s; }
+.polaroid:nth-child(1) { transform: rotate(-2.5deg); }
+.polaroid:nth-child(2) { transform: rotate(1.5deg) translateY(10px); }
+.polaroid:nth-child(3) { transform: rotate(-1deg); }
+.polaroid:hover { transform: rotate(0) scale(1.02); }
+.polaroid figcaption { font-family: var(--hand); font-size: 26px; font-weight: 500; line-height: 1.1; color: var(--midnight); padding: 14px 4px 0; }
+.client { margin-top: 64px; }
+.client .section-head { margin-bottom: 32px; }
+video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight); }
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+.head-row .section-head { margin-bottom: 0; }
+.head-row .hand { transform: rotate(-3deg); max-width: 300px; }
+
+/* skills */
+.skills { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--midnight); }
+.skills li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid rgba(25,33,59,.25); align-items: baseline; }
+.skills .area { font-weight: 700; }
+.skills .proof { font-family: var(--mono); font-size: 14px; letter-spacing: 0.02em; color: var(--steel-ink); }
+.also { margin-top: 28px; color: var(--steel-ink); }
+.also b { color: var(--midnight); font-weight: 700; }
+
+/* how I work */
+.how-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.how-grid .hand { margin-top: 24px; transform: rotate(-2deg); }
+.report { position: relative; background: var(--midnight); color: var(--snow); border-radius: 6px; padding: 40px; display: flex; flex-direction: column; gap: 22px; transform: rotate(1.2deg); box-shadow: 0 18px 30px -18px rgba(25,33,59,.6); }
+.report::before { content: ""; position: absolute; top: -13px; left: 40px; width: 110px; height: 26px; transform: rotate(-4deg); background: rgba(213,224,239,.85); }
+.report header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--powder); padding-bottom: 16px; }
+.report header strong { font-weight: 500; font-size: 26px; }
+.report .k { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; color: var(--powder); display: block; margin-bottom: 4px; }
+.report p { color: var(--mist); }
+
+/* research */
+.paper-card { position: relative; background: #fff; border: 1px solid var(--midnight); padding: 40px; display: flex; flex-direction: column; gap: 16px; max-width: 900px; }
+.paper-card .k { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; color: var(--steel-ink); }
+.paper-card h3 { font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; }
+.paper-card p { color: var(--steel-ink); }
+.paper-card a.btn { align-self: flex-start; margin-top: 8px; }
+
+/* contact */
+.contact { padding: 72px 0 56px; margin-top: 22px; overflow: hidden; }
+.contact .display { font-size: clamp(56px, 8.6vw, 116px); max-width: 1000px; margin-top: 64px; }
+.contact .who { color: var(--mist); font-size: 22px; margin-top: 24px; }
+.contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; max-width: 760px; margin-top: 56px; }
+.contact-item { display: flex; flex-direction: column; gap: 6px; }
+.contact-item .k { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; color: var(--powder); }
+.contact-item a { font-size: 20px; text-decoration-color: var(--powder); text-underline-offset: 5px; word-break: break-word; }
+.contact-fallback { margin-top: 48px; color: var(--mist); max-width: 640px; }
+.contact-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; margin-top: 56px; }
+.contact-body .contact-grid { margin-top: 0; }
+.qr-row { display: flex; gap: 28px; padding-top: 16px; }
+.qr-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; background: #fff; color: var(--midnight); padding: 14px 14px 16px; text-decoration: none; box-shadow: 0 16px 30px -18px rgba(0,0,0,.7); transition: transform .2s; }
+.qr-card::before { content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(213,224,239,.85); }
+.qr-card:nth-child(1) { transform: rotate(-2deg); }
+.qr-card:nth-child(2) { transform: rotate(2deg) translateY(8px); }
+.qr-card:hover { transform: rotate(0) scale(1.03); }
+.qr-card img { width: 180px; height: 180px; }
+.qr-card .k { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; max-width: 180px; }
+.contact-inner { position: relative; }
+.contact .stack { position: absolute; right: 0; bottom: 40px; width: 320px; height: 170px; }
+.stack span { position: absolute; width: 280px; height: 46px; border-radius: var(--radius-md); }
+.stack span:nth-child(1) { left: 16px; top: 0; background: var(--steel); }
+.stack span:nth-child(2) { left: 40px; top: 38px; background: var(--powder); }
+.stack span:nth-child(3) { left: 0; top: 76px; background: var(--mist); }
+.stack span:nth-child(4) { left: 32px; top: 114px; background: var(--snow); }
+.contact .corners.bottom { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--steel); }
+
+@media (max-width: 1200px) { .contact .stack { display: none; } .shot .note { display: none; } }
+@media (max-width: 960px) {
+  .hero-grid, .about-grid, .how-grid, .ruled > article.feature { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { gap: 56px; }
+  .shot { order: -1; width: min(100%, 300px); justify-self: start; margin-left: 16px; }
+  .contact-body { grid-template-columns: minmax(0, 1fr); }
+  .made { grid-template-columns: minmax(0, 1fr); }
+  .reel-frame { max-width: 260px; }
+  .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .ruled { grid-template-columns: minmax(0, 1fr); }
+  .skills li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .skills .proof { grid-column: 1 / -1; }
+  .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  section.block { padding: 72px 0; }
+  .contact-grid, .polaroids { grid-template-columns: minmax(0, 1fr); }
+  .polaroids { max-width: 360px; margin-inline: auto; }
+  .ruled > article, .ruled > article.feature { padding: 28px 22px; }
+  .card { padding: 28px 24px; }
+  .report { padding: 28px 24px; transform: none; }
+  .paper-card { padding: 28px 22px; }
+  .skills li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .topbar .wrap { flex-direction: column; align-items: flex-start; gap: 0; padding: 14px 0 4px; }
+  .nav { width: 100%; margin-left: -10px; }
+  .shot { width: min(100% - 32px, 240px); }
+  .showcase .cutout { height: 74%; }
+  .qr-row { gap: 18px; }
+  .app-row { grid-template-columns: minmax(0, 1fr); }
+  .strip a { width: 104px; }
+  .qr-card img { width: 132px; height: 132px; }
+  .qr-card .k { font-size: 12px; letter-spacing: 0.08em; }
+  .corners { font-size: 12px; letter-spacing: 0.1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .marquee-track { animation: none !important; }
+  .fade { -webkit-mask-image: none; mask-image: none; }
+  .tools-band .marquee { overflow: visible; }
+  .tools-band .marquee-track { width: var(--wrap); margin-inline: auto; display: block; }
+  .tool-list { flex-wrap: wrap; padding: 0; }
+  .tool-list[aria-hidden="true"], .spin[aria-hidden="true"], .pause-btn { display: none; }
+}
+</style>
+</head>
+<body class="paper">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Cris Calanoga</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#samples">Samples</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="corners"><span>Portfolio of Crismar Calanoga Jr</span><span>2026 Portfolio</span></div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="label">Virtual assistant / CRM &amp; automation / Content</span>
+        <p class="display giant">Crismar<br>Calanoga Jr</p>
+        <h1>I build the <span class="word sel">systems</span> and content that keep your business moving.</h1>
+        <p class="pitch">AI-powered automation and content systems for real estate marketing, from CRM workflows to a content creation engine that produces posts, reels and captions with a human review step.</p>
+        <div class="actions">
+          <a class="btn" href="#work">See my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="shot sel" style="margin:0">
+        <span class="halo" aria-hidden="true"></span>
+        <img src="assets/headshot.webp" width="720" height="900" alt="Portrait of Crismar Calanoga Jr" fetchpriority="high">
+        <span class="note" aria-hidden="true"><span class="hand">hi, I'm Cris</span><svg viewBox="0 0 70 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6c18 2 38 8 56 22"/><path d="M50 27l11 2-3-10"/></svg></span>
+      </figure>
+    </div>
+    <div class="corners"><span>Baguio, Philippines · Available for remote work</span></div>
+  </div>
+</section>
+
+<section class="tools-band" id="tools" aria-labelledby="tools-title">
+  <div class="wrap tools-head">
+    <span class="label" id="tools-title">Tools I work in</span>
+  </div>
+  <div class="marquee fade" id="tools-marquee">
+    <div class="marquee-track">
+      <ul class="tool-list" aria-label="Tools I work in">
+        <li class="tool"><span class="cat">CRM</span><span class="logo-plate"><img src="assets/logos/gohighlevel.png" alt="GoHighLevel" width="428" height="96" style="height:32px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">CRM</span><span class="logo-plate"><img src="assets/logos/follow-up-boss.png" alt="Follow Up Boss" width="501" height="96" style="height:29px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Automation</span><span class="logo-plate"><img src="assets/logos/n8n.png" alt="n8n" width="354" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Automation</span><span class="logo-plate"><img src="assets/logos/zapier.png" alt="Zapier" width="354" height="96" style="height:30px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Automation</span><span class="logo-plate"><img src="assets/logos/google-apps-script.png" alt="Google Apps Script" width="909" height="96" style="height:22px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Chat automation</span><span class="logo-plate"><img src="assets/logos/manychat.png" alt="ManyChat" width="532" height="96" style="height:26px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">AI</span><span class="logo-plate"><img src="assets/logos/claude.png" alt="Claude" width="436" height="96" style="height:31px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">AI video</span><span class="logo-plate"><img src="assets/logos/higgsfield.png" alt="" width="120" height="120" style="height:32px" decoding="async"><span class="name">Higgsfield</span></span></li>
+        <li class="tool"><span class="cat">Code</span><span class="logo-plate"><img src="assets/logos/python.png" alt="Python" width="391" height="96" style="height:33px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Browser automation</span><span class="logo-plate"><img src="assets/logos/playwright.png" alt="Playwright" width="474" height="96" style="height:30px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Video</span><span class="logo-plate"><img src="assets/logos/ffmpeg.png" alt="FFmpeg" width="358" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Motion</span><span class="logo-plate"><span class="name">HyperFrames</span></span></li>
+        <li class="tool"><span class="cat">Video editing</span><span class="logo-plate"><img src="assets/logos/capcut.png" alt="CapCut" width="354" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Design</span><span class="logo-plate"><img src="assets/logos/canva.png" alt="Canva" width="298" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Photo</span><span class="logo-plate"><img src="assets/logos/lightroom.png" alt="" width="123" height="120" style="height:32px" decoding="async"><span class="name">Lightroom</span></span></li>
+        <li class="tool"><span class="cat">Desktop apps</span><span class="logo-plate"><span class="name">Electron</span></span></li>
+        <li class="tool"><span class="cat">Database</span><span class="logo-plate"><img src="assets/logos/supabase.png" alt="Supabase" width="496" height="96" style="height:30px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Websites</span><span class="logo-plate"><img src="assets/logos/wordpress.png" alt="WordPress" width="228" height="96" style="height:36px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Ads</span><span class="logo-plate"><img src="assets/logos/meta.png" alt="Meta Ads" width="414" height="96" style="height:32px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Workspace</span><span class="logo-plate"><img src="assets/logos/notion.png" alt="" width="116" height="120" style="height:32px" decoding="async"><span class="name">Notion</span></span></li>
+        <li class="tool"><span class="cat">Workspace</span><span class="logo-plate"><img src="assets/logos/google-workspace.png" alt="Google Workspace" width="743" height="96" style="height:24px" decoding="async"></span></li>
+      </ul>
+      <ul class="tool-list" aria-hidden="true">
+        <li class="tool"><span class="cat">CRM</span><span class="logo-plate"><img src="assets/logos/gohighlevel.png" alt="" width="428" height="96" style="height:32px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">CRM</span><span class="logo-plate"><img src="assets/logos/follow-up-boss.png" alt="" width="501" height="96" style="height:29px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Automation</span><span class="logo-plate"><img src="assets/logos/n8n.png" alt="" width="354" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Automation</span><span class="logo-plate"><img src="assets/logos/zapier.png" alt="" width="354" height="96" style="height:30px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Automation</span><span class="logo-plate"><img src="assets/logos/google-apps-script.png" alt="" width="909" height="96" style="height:22px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Chat automation</span><span class="logo-plate"><img src="assets/logos/manychat.png" alt="" width="532" height="96" style="height:26px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">AI</span><span class="logo-plate"><img src="assets/logos/claude.png" alt="" width="436" height="96" style="height:31px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">AI video</span><span class="logo-plate"><img src="assets/logos/higgsfield.png" alt="" width="120" height="120" style="height:32px" decoding="async"><span class="name">Higgsfield</span></span></li>
+        <li class="tool"><span class="cat">Code</span><span class="logo-plate"><img src="assets/logos/python.png" alt="" width="391" height="96" style="height:33px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Browser automation</span><span class="logo-plate"><img src="assets/logos/playwright.png" alt="" width="474" height="96" style="height:30px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Video</span><span class="logo-plate"><img src="assets/logos/ffmpeg.png" alt="" width="358" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Motion</span><span class="logo-plate"><span class="name">HyperFrames</span></span></li>
+        <li class="tool"><span class="cat">Video editing</span><span class="logo-plate"><img src="assets/logos/capcut.png" alt="" width="354" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Design</span><span class="logo-plate"><img src="assets/logos/canva.png" alt="" width="298" height="96" style="height:34px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Photo</span><span class="logo-plate"><img src="assets/logos/lightroom.png" alt="" width="123" height="120" style="height:32px" decoding="async"><span class="name">Lightroom</span></span></li>
+        <li class="tool"><span class="cat">Desktop apps</span><span class="logo-plate"><span class="name">Electron</span></span></li>
+        <li class="tool"><span class="cat">Database</span><span class="logo-plate"><img src="assets/logos/supabase.png" alt="" width="496" height="96" style="height:30px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Websites</span><span class="logo-plate"><img src="assets/logos/wordpress.png" alt="" width="228" height="96" style="height:36px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Ads</span><span class="logo-plate"><img src="assets/logos/meta.png" alt="" width="414" height="96" style="height:32px" decoding="async"></span></li>
+        <li class="tool"><span class="cat">Workspace</span><span class="logo-plate"><img src="assets/logos/notion.png" alt="" width="116" height="120" style="height:32px" decoding="async"><span class="name">Notion</span></span></li>
+        <li class="tool"><span class="cat">Workspace</span><span class="logo-plate"><img src="assets/logos/google-workspace.png" alt="" width="743" height="96" style="height:24px" decoding="async"></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about" style="padding-top:24px">
+  <div class="wrap about-grid">
+    <div class="bio">
+      <span class="label">01 · About</span>
+      <p class="display">Hi, I'm Cris.</p>
+      <p>I'm Crismar Calanoga Jr, an automation specialist working with real estate teams. I map messy workflows into clean steps and then automate them: lead capture, tagging and pipelines, follow-up emails that stop on reply or booking, reminders, no-show recovery and nurture series in GoHighLevel, plus CRM management in Follow Up Boss.</p>
+      <p>Lately most of my time goes into AI content systems: tools that research, draft and render social content, with a person approving every post before it goes out.</p>
+    </div>
+    <ul class="facts">
+      <li><span class="k">Based in</span><span>Baguio, Philippines</span></li>
+      <li><span class="k">Education</span><span>BS in Physics</span></li>
+      <li><span class="k">Published</span><span>IEEE Xplore, February 2026</span></li>
+      <li><span class="k">Available for</span><span>Remote work</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="showcase dark" aria-labelledby="showcase-title">
+  <h2 class="vh" id="showcase-title">What I do: CRM automation, AI content systems, email nurture, social content, AI video and workflow automation</h2>
+  <div class="tear-wrap top" aria-hidden="true"><div class="tear"></div></div>
+  <div class="spin-row" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="spin"><li>CRM automation</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>AI content systems</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>Email nurture</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>Social content</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>AI video</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>Workflow automation</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li></ul>
+        <ul class="spin" aria-hidden="true"><li>CRM automation</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>AI content systems</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>Email nurture</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>Social content</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>AI video</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li><li>Workflow automation</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="27" r="23"/><circle cx="73" cy="50" r="23"/><circle cx="50" cy="73" r="23"/><circle cx="27" cy="50" r="23"/></g></svg></li></ul>
+      </div>
+    </div>
+  </div>
+  <img class="cutout" src="assets/headshot-sticker.webp" width="820" height="680" alt="Crismar Calanoga Jr" loading="lazy">
+  <div class="tear-wrap bottom" aria-hidden="true"><div class="tear"></div></div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">02 · What I do</span>
+      <h2 class="headline">Three things, done reliably.</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="num" aria-hidden="true">A</span>
+        <h3 class="pull">CRM &amp; automation</h3>
+        <p>Lead capture, tags and pipelines, follow-ups that stop on reply or booking, reminders and nurture series in GoHighLevel and Follow Up Boss, connected with n8n, Zapier and Google Apps Script.</p>
+      </article>
+      <article class="card">
+        <span class="num" aria-hidden="true">B</span>
+        <h3 class="pull">AI content systems</h3>
+        <p>Pipelines that find topics, write posts and render carousels, reels and video with Claude, Python, Higgsfield and FFmpeg, with a person approving every post before it goes out.</p>
+      </article>
+      <article class="card">
+        <span class="num" aria-hidden="true">C</span>
+        <h3 class="pull">Email &amp; social content</h3>
+        <p>Welcome emails, newsletters, lead-magnet sequences, ManyChat comment-to-DM flows, and one idea adapted for Facebook, Instagram and TikTok.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="title-card dark torn torn-bottom" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="corners"><span>03 · Selected work</span><span>Systems I have built and run</span></div>
+    <h2 class="display" id="work-title">Selected <span class="sel">work</span></h2>
+    <div class="corners"><span>07 projects</span><span>Client names left out on purpose</span></div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="ruled">
+      <article class="feature project" id="content-engine">
+        <div class="col">
+          <span class="label">Project 01 · Content engine</span>
+          <h3>Automated content creation engine</h3>
+          <p>A desktop app that produces a company's social content, with a person approving every post. It runs Claude Code in the background to find pain points and news on Google, Reddit and other sources, then turns them into carousels, reels and video. Every post lands in a review queue as pending, so nothing goes out without approval.</p>
+          <p class="status"><b>STATUS</b>Working MVP on Windows (version 0.6.0), in use for two brands. Built and in testing: a Mac version, and a phone version that opens the same engine over Wi-Fi. Planned next: a client portal edition.</p>
+        </div>
+        <div class="col">
+          <span class="label plain">What I built and directed</span>
+          <ul class="built">
+            <li>A carousel pipeline with designs that change from week to week</li>
+            <li>A reel and video builder that works only from video templates and clips in the asset library</li>
+            <li>AI image and clip generation through Higgsfield, with Seedance for video</li>
+            <li>Editing and motion with FFmpeg and HyperFrames</li>
+            <li>An installable Windows app with its dependencies bundled</li>
+            <li>Two brands, each with its own fonts, logos and look</li>
+            <li>A content calendar, an Instagram-style feed planner and a weekly schedule, with a one-brand-at-a-time switch that gives each brand its own skin</li>
+            <li>An asset pool that rests each image and clip for 28 days and blocks duplicates</li>
+            <li>Requests, templates, inspiration boards and automatic lint checks before anything reaches review</li>
+          </ul>
+          <ul class="tags" aria-label="Tools"><li>Claude Code</li><li>Higgsfield</li><li>Python</li><li>Playwright</li><li>FFmpeg</li><li>HyperFrames</li><li>Electron</li></ul>
+        </div>
+        <div class="engine-gallery">
+          <div class="eg-head"><span class="label">Inside the app</span><span class="eg-note">Brand names and logos are blurred on purpose.</span></div>
+          <figure class="app-shot">
+            <div class="win" aria-hidden="true"><span></span><span></span><span></span></div>
+            <a href="assets/engine/review-queue.webp" target="_blank" rel="noopener"><img src="assets/engine/review-queue.webp" width="1315" height="804" loading="lazy" alt="The engine's review queue: a reel waiting for approval, with its caption and the reason the topic was picked."></a>
+            <figcaption>Review queue: every post waits as pending until a person approves it.</figcaption>
+          </figure>
+          <div class="app-row">
+            <figure class="app-shot">
+              <div class="win" aria-hidden="true"><span></span><span></span><span></span></div>
+              <a href="assets/engine/calendar.webp" target="_blank" rel="noopener"><img src="assets/engine/calendar.webp" width="1312" height="798" loading="lazy" alt="The engine's content calendar for December, with planned posts on their days and a list of posts that still need a date."></a>
+              <figcaption>Calendar: drag a post onto the day it should go out.</figcaption>
+            </figure>
+            <figure class="app-shot">
+              <div class="win" aria-hidden="true"><span></span><span></span><span></span></div>
+              <a href="assets/engine/feed.webp" target="_blank" rel="noopener"><img src="assets/engine/feed.webp" width="1311" height="807" loading="lazy" alt="The engine's feed planner, showing how upcoming posts will look on the Instagram profile grid."></a>
+              <figcaption>Feed planner: see the profile grid before anything is posted.</figcaption>
+            </figure>
+          </div>
+          <div class="eg-head"><span class="label">What it made</span></div>
+          <div class="made">
+            <figure class="reel-frame">
+              <video id="engine-reel" src="assets/engine/reel.mp4" poster="assets/engine/reel-poster.webp" width="720" height="1280" muted loop playsinline preload="metadata" controls aria-label="Sample reel from a 24-day Advent series, made by the engine. Brand blurred."></video>
+              <figcaption>A reel from a 24-day Advent series</figcaption>
+            </figure>
+            <div class="strips">
+            <div class="strip-wrap">
+              <div class="strip" role="group" aria-label="Fall market in four numbers, 6 slides"><a href="assets/engine/carousel-1-1.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-1-1.webp" width="720" height="900" loading="lazy" alt="Fall market in four numbers, slide 1 of 6"></a><a href="assets/engine/carousel-1-2.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-1-2.webp" width="720" height="900" loading="lazy" alt="Fall market in four numbers, slide 2 of 6"></a><a href="assets/engine/carousel-1-3.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-1-3.webp" width="720" height="900" loading="lazy" alt="Fall market in four numbers, slide 3 of 6"></a><a href="assets/engine/carousel-1-4.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-1-4.webp" width="720" height="900" loading="lazy" alt="Fall market in four numbers, slide 4 of 6"></a><a href="assets/engine/carousel-1-5.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-1-5.webp" width="720" height="900" loading="lazy" alt="Fall market in four numbers, slide 5 of 6"></a><a href="assets/engine/carousel-1-6.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-1-6.webp" width="720" height="900" loading="lazy" alt="Fall market in four numbers, slide 6 of 6"></a></div>
+              <span class="strip-cap">Fall market in four numbers</span>
+            </div>
+            <div class="strip-wrap">
+              <div class="strip" role="group" aria-label="Questions new agents ask, 6 slides"><a href="assets/engine/carousel-2-1.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-2-1.webp" width="720" height="900" loading="lazy" alt="Questions new agents ask, slide 1 of 6"></a><a href="assets/engine/carousel-2-2.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-2-2.webp" width="720" height="900" loading="lazy" alt="Questions new agents ask, slide 2 of 6"></a><a href="assets/engine/carousel-2-3.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-2-3.webp" width="720" height="900" loading="lazy" alt="Questions new agents ask, slide 3 of 6"></a><a href="assets/engine/carousel-2-4.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-2-4.webp" width="720" height="900" loading="lazy" alt="Questions new agents ask, slide 4 of 6"></a><a href="assets/engine/carousel-2-5.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-2-5.webp" width="720" height="900" loading="lazy" alt="Questions new agents ask, slide 5 of 6"></a><a href="assets/engine/carousel-2-6.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-2-6.webp" width="720" height="900" loading="lazy" alt="Questions new agents ask, slide 6 of 6"></a></div>
+              <span class="strip-cap">Questions new agents ask</span>
+            </div>
+            <div class="strip-wrap">
+              <div class="strip" role="group" aria-label="Agent costs vs. income, from NAR data, 6 slides"><a href="assets/engine/carousel-3-1.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-3-1.webp" width="720" height="900" loading="lazy" alt="Agent costs vs. income, from NAR data, slide 1 of 6"></a><a href="assets/engine/carousel-3-2.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-3-2.webp" width="720" height="900" loading="lazy" alt="Agent costs vs. income, from NAR data, slide 2 of 6"></a><a href="assets/engine/carousel-3-3.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-3-3.webp" width="720" height="900" loading="lazy" alt="Agent costs vs. income, from NAR data, slide 3 of 6"></a><a href="assets/engine/carousel-3-4.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-3-4.webp" width="720" height="900" loading="lazy" alt="Agent costs vs. income, from NAR data, slide 4 of 6"></a><a href="assets/engine/carousel-3-5.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-3-5.webp" width="720" height="900" loading="lazy" alt="Agent costs vs. income, from NAR data, slide 5 of 6"></a><a href="assets/engine/carousel-3-6.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-3-6.webp" width="720" height="900" loading="lazy" alt="Agent costs vs. income, from NAR data, slide 6 of 6"></a></div>
+              <span class="strip-cap">Agent costs vs. income, from NAR data</span>
+            </div>
+            <div class="strip-wrap">
+              <div class="strip" role="group" aria-label="A local market update, 6 slides"><a href="assets/engine/carousel-4-1.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-4-1.webp" width="720" height="900" loading="lazy" alt="A local market update, slide 1 of 6"></a><a href="assets/engine/carousel-4-2.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-4-2.webp" width="720" height="900" loading="lazy" alt="A local market update, slide 2 of 6"></a><a href="assets/engine/carousel-4-3.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-4-3.webp" width="720" height="900" loading="lazy" alt="A local market update, slide 3 of 6"></a><a href="assets/engine/carousel-4-4.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-4-4.webp" width="720" height="900" loading="lazy" alt="A local market update, slide 4 of 6"></a><a href="assets/engine/carousel-4-5.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-4-5.webp" width="720" height="900" loading="lazy" alt="A local market update, slide 5 of 6"></a><a href="assets/engine/carousel-4-6.webp" target="_blank" rel="noopener"><img src="assets/engine/carousel-4-6.webp" width="720" height="900" loading="lazy" alt="A local market update, slide 6 of 6"></a></div>
+              <span class="strip-cap">A local market update</span>
+            </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="advent-series">
+        <span class="label">Project 02 · Built on the engine</span>
+        <h3>24-day Advent series for two brands</h3>
+        <p>One post a day from December 1 to 24 for each of two brands, made on the engine: opening clips, reels, carousels, recaps and captions. Each reel passes an automatic layout check before rendering (logo size, type size, spacing, centring, safe area, contrast), so one that fails is never rendered.</p>
+        <p>For the second brand I rebuilt the whole set with its own look so the two brands never resemble each other: 13 new video clips, 35 photos and 5 facade panoramas generated with Higgsfield, each checked against the existing library of 161 images and 82 clips for duplicates. The Christmas decoration is added in code when each post is built, kept under a fifth of the frame and never over text. Weekly build prompts direct a whole week of content in one paste.</p>
+        <ul class="tags" aria-label="Tools"><li>Higgsfield (Seedance 2.5, GPT Image 2.6)</li><li>Python</li><li>Playwright</li><li>FFmpeg</li><li>Claude Code</li></ul>
+        <p class="status"><b>STATUS</b>First brand's reels rendered (the sample reel above is one). Second brand's new assets and build prompts are ready; its posts are next.</p>
+      </article>
+
+      <article class="project" id="listing-engine">
+        <span class="label">Project 03 · Listing engine</span>
+        <h3>One listing, ten pieces of content</h3>
+        <p>A standalone app that takes one property listing (a talking-head video, a headshot, listing photos and the listing details) and turns it into two reels, two carousels, three stories, an ad set, a newsletter and a caption pack.</p>
+        <ul class="tags" aria-label="Tools"><li>Python</li><li>Playwright</li><li>FFmpeg</li><li>Claude</li></ul>
+        <p class="status"><b>STATUS</b>Working prototype, run end to end on one listing.</p>
+      </article>
+
+      <article class="project" id="lead-to-call">
+        <span class="label">Project 04 · GoHighLevel</span>
+        <h3>Lead-to-booked-call system</h3>
+        <p>Seven entry points feeding tags and pipelines, an intro email with follow-ups that stop on reply or booking, appointment reminders, a no-show reschedule flow and a 10-email nurture series.</p>
+        <ul class="tags" aria-label="Tools"><li>GoHighLevel</li></ul>
+        <p class="status"><b>STATUS</b>Delivered for a client.</p>
+      </article>
+
+      <article class="project" id="follow-up-boss">
+        <span class="label">Project 05 · Follow Up Boss</span>
+        <h3>CRM management for a real estate agent</h3>
+        <p>Managed a real estate agent's Follow Up Boss CRM for more than a year, including lead management and turning messy workflows into clean steps.</p>
+        <ul class="tags" aria-label="Tools"><li>Follow Up Boss</li></ul>
+        <p class="status"><b>STATUS</b>Completed.</p>
+      </article>
+
+      <article class="project" id="meteo">
+        <span class="label">Project 06 · Meteo</span>
+        <h3>Order-ahead coffee app</h3>
+        <p>My own pick-up ordering app for a café brand. Customers sign in with an emailed code, new accounts get a buy-one-get-one voucher for their first order (valid for 10 days), and referrals reward both people. Delivery and payment come later.</p>
+        <ul class="tags" aria-label="Tools"><li>Supabase</li></ul>
+        <p class="status"><b>STATUS</b>In progress.</p>
+      </article>
+
+      <article class="project" id="ai-ops">
+        <span class="label">Project 07 · AI operations</span>
+        <h3>An AI operations team</h3>
+        <p>A team of Claude agents with one chief of operations and a supervisor for each lane: inbox triage and drafting, meeting follow-ups, filing notes and deliverables to a Drive vault, CRM data work, listing marketing, client reporting and quality checks.</p>
+        <ul class="tags" aria-label="Tools"><li>Claude</li><li>Gmail</li><li>Slack</li><li>Google Drive</li><li>Fathom</li></ul>
+        <p class="status"><b>STATUS</b>In daily use.</p>
+      </article>
+    </div>
+
+    <div class="client" id="client-work" hidden>
+      <div class="section-head">
+        <span class="label">Inside the GoHighLevel build</span>
+        <h2 class="headline">Real projects, client details removed.</h2>
+      </div>
+      <div class="stack-figs">
+        <figure class="figure"><a class="print" href="assets/workflow-lead-to-call.png" target="_blank" rel="noopener"><img src="assets/workflow-lead-to-call.png" width="3000" height="1238" loading="lazy" alt="Automation map from new lead to booked call: seven entry points, tagging and routing, an intro email, up to three follow-ups, and what happens when the lead replies, books or stays quiet."></a><figcaption>From new lead to booked call <span>· GoHighLevel</span></figcaption></figure>
+        <figure class="figure"><a class="print" href="assets/workflow-appointment-sequence.png" target="_blank" rel="noopener"><img src="assets/workflow-appointment-sequence.png" width="3000" height="948" loading="lazy" alt="Appointment sequence: confirmation on booking, reminders one day and one hour before, notes after the call, and an automatic reschedule message after a no-show."></a><figcaption>The appointment sequence <span>· email and text</span></figcaption></figure>
+        <figure class="figure"><a class="print" href="assets/lead-magnet-7-day-sequence.png" target="_blank" rel="noopener"><img src="assets/lead-magnet-7-day-sequence.png" width="3000" height="1102" loading="lazy" alt="A seven-day lead magnet email sequence, one topic and one free resource per day, ending with a call to book a strategy call."></a><figcaption>A 7-day lead magnet sequence <span>· structure only</span></figcaption></figure>
+        <figure class="figure"><a class="print" href="assets/nurture-35-day-cadence.png" target="_blank" rel="noopener"><img src="assets/nurture-35-day-cadence.png" width="3000" height="892" loading="lazy" alt="A ten-touch nurture sequence over 35 days, close together at first and wider apart later, paused when someone replies."></a><figcaption>A 10-touch nurture sequence over 35 days <span>· structure only</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="samples" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <div class="section-head">
+        <span class="label">04 · Samples</span>
+        <h2 class="headline">Sample work, made for this portfolio.</h2>
+        <p>How I plan and build this kind of work for a small business. Click any piece to open it full size.</p>
+      </div>
+      <p class="hand" aria-hidden="true">samples, not client work ↓</p>
+    </div>
+    <div class="stack-figs">
+      <figure class="figure"><a class="print" href="assets/manychat-comment-to-dm-flow.png" target="_blank" rel="noopener"><img src="assets/manychat-comment-to-dm-flow.png" width="3000" height="1018" loading="lazy" alt="ManyChat flow: a keyword comment triggers a public reply, a direct message with quick buttons, delivery of a free guide, tagging, and a handoff to a person when needed."></a><figcaption>Comment to conversation, with ManyChat <span>· sample flow</span></figcaption></figure>
+      <figure class="figure"><a class="print" href="assets/social-one-idea-three-platforms.png" target="_blank" rel="noopener"><img src="assets/social-one-idea-three-platforms.png" width="3000" height="944" loading="lazy" alt="One content idea reshaped for Facebook as a post, Instagram as a six-slide carousel and TikTok as a 20-second vertical video."></a><figcaption>One idea, three platforms <span>· sample content plan</span></figcaption></figure>
+      <figure class="figure"><a class="print" href="assets/social-weekly-content-calendar.png" target="_blank" rel="noopener"><img src="assets/social-weekly-content-calendar.png" width="3000" height="1176" loading="lazy" alt="A Monday to Friday content calendar across Facebook, Instagram and TikTok, with admin tasks for each day."></a><figcaption>A week of content, planned in one sitting <span>· sample calendar</span></figcaption></figure>
+      <div class="polaroids">
+        <figure class="polaroid"><a href="assets/sample-welcome-email.png" target="_blank" rel="noopener"><img src="assets/sample-welcome-email.png" width="1472" height="1560" loading="lazy" alt="Welcome email for a sample newsletter called The Local Brief, asking new subscribers one quick question."></a><figcaption>welcome email</figcaption></figure>
+        <figure class="polaroid"><a href="assets/sample-newsletter-keep-customers.png" target="_blank" rel="noopener"><img src="assets/sample-newsletter-keep-customers.png" width="1472" height="1630" loading="lazy" alt="Sample newsletter issue: three ways to keep customers coming back this season."></a><figcaption>newsletter: keep customers</figcaption></figure>
+        <figure class="polaroid"><a href="assets/sample-newsletter-checklist.png" target="_blank" rel="noopener"><img src="assets/sample-newsletter-checklist.png" width="1472" height="1492" loading="lazy" alt="Sample newsletter issue: a five-item holiday readiness checklist."></a><figcaption>newsletter: checklist</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="client" id="my-work" hidden>
+      <div class="section-head">
+        <span class="label">My own work</span>
+        <h2 class="headline">Reels, videos and campaigns.</h2>
+      </div>
+      <div class="grid-3" id="my-work-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">05 · Skills</span>
+      <h2 class="headline">What I use, and where you can see it.</h2>
+    </div>
+    <ul class="skills">
+      <li><span class="area">Workflow automation</span><span>n8n, Zapier, Google Apps Script</span><span class="proof">Lead-to-booked-call system, AI operations team</span></li>
+      <li><span class="area">CRM setup and automation</span><span>GoHighLevel, Follow Up Boss</span><span class="proof">Lead-to-booked-call system, CRM management</span></li>
+      <li><span class="area">Email nurture and sequences</span><span>GoHighLevel</span><span class="proof">10-email nurture, follow-ups that stop on reply or booking</span></li>
+      <li><span class="area">AI content pipelines</span><span>Claude, Python, Playwright</span><span class="proof">Content engine, listing engine</span></li>
+      <li><span class="area">AI image and video generation</span><span>Higgsfield (Seedance 2.5, GPT Image 2.6)</span><span class="proof">Content engine, Advent series</span></li>
+      <li><span class="area">Video editing and motion</span><span>FFmpeg, HyperFrames</span><span class="proof">Content engine reels</span></li>
+      <li><span class="area">App development with AI assistance</span><span>Claude Code, Python, Electron, Playwright</span><span class="proof">Content engine, listing engine</span></li>
+      <li><span class="area">Desktop app packaging</span><span>Windows installer with bundled dependencies</span><span class="proof">Content engine 0.6.0</span></li>
+      <li><span class="area">Backend and database</span><span>Supabase</span><span class="proof">Meteo coffee app</span></li>
+      <li><span class="area">Brand and design systems</span><span>Fonts, palettes and templates per brand</span><span class="proof">Two-brand engine, Advent series</span></li>
+      <li><span class="area">Prompt and specification writing</span><span>Claude</span><span class="proof">Weekly build prompts, engine specs</span></li>
+      <li><span class="area">AI agent orchestration</span><span>Claude agents with Gmail, Slack, Drive and Fathom connectors</span><span class="proof">AI operations team</span></li>
+      <li><span class="area">Social content strategy</span><span>Instagram carousels and reels, content calendars</span><span class="proof">Advent series</span></li>
+      <li><span class="area">Automated quality checks</span><span>Layout and lint checks, duplicate-asset checks, review queue</span><span class="proof">Reel kit, content engine, Advent assets</span></li>
+    </ul>
+    <p class="also"><b>Also comfortable with:</b> ManyChat, Canva, CapCut, Lightroom, WordPress and SEO basics, Meta ads, Notion and Google Workspace.</p>
+  </div>
+</section>
+
+<section class="block" id="how" style="padding-top:0">
+  <div class="wrap how-grid">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="label">06 · How I work</span>
+      <h2 class="headline">You always know what got done.</h2>
+      <p>A short end-of-day report, sent the same way every time, so you never have to ask for an update.</p>
+      <p class="hand" aria-hidden="true">same format, every day →</p>
+    </div>
+    <div class="report" aria-label="Example daily report">
+      <header><strong>Daily report</strong><span class="sub" style="color:var(--powder)">[DATE] · [CLIENT NAME]</span></header>
+      <div><span class="k">DONE TODAY</span><p>[Task 1] · [Task 2] · [Task 3]</p></div>
+      <div><span class="k">IN PROGRESS</span><p>[What is still moving and the next step]</p></div>
+      <div><span class="k">NEEDS YOUR INPUT</span><p>[Questions or approvals, if any]</p></div>
+      <div><span class="k">TOMORROW</span><p>[Top priorities]</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="research" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">07 · Research</span>
+      <h2 class="headline">I can dig into a problem and write it up properly.</h2>
+    </div>
+    <article class="paper-card sel" style="display:flex">
+      <span class="k">PUBLISHED PAPER · IEEE XPLORE · FEBRUARY 2026</span>
+      <h3>Physics-Informed and Convolutional Neural Network Hybrid Model for Intrusion Detection in Quantum Communication Networks</h3>
+      <p>Co-authored with two others. I hold a BS in Physics.</p>
+      <a class="btn" id="paper-link" href="#" target="_blank" rel="noopener" hidden>Read the paper</a>
+    </article>
+  </div>
+</section>
+
+<section class="contact dark torn" id="contact">
+  <div class="wrap contact-inner">
+    <div class="corners"><span>08 · Contact</span><span>2026 Portfolio</span></div>
+    <h2 class="display">Let's get your work off your plate.</h2>
+    <p class="who">Crismar Calanoga Jr · Baguio, Philippines</p>
+    <div class="contact-body">
+      <div>
+        <div class="contact-grid">
+          <div class="contact-item" data-key="whatsapp" hidden><span class="k">WHATSAPP</span><a href="#" target="_blank" rel="noopener"></a></div>
+          <div class="contact-item" data-key="email" hidden><span class="k">EMAIL</span><a href="#"></a></div>
+          <div class="contact-item" data-key="onlinejobs" hidden><span class="k">ONLINEJOBS.PH</span><a href="#" target="_blank" rel="noopener"></a></div>
+          <div class="contact-item" data-key="linkedin" hidden><span class="k">LINKEDIN</span><a href="#" target="_blank" rel="noopener"></a></div>
+          <div class="contact-item" data-key="github" hidden><span class="k">GITHUB</span><a href="#" target="_blank" rel="noopener"></a></div>
+        </div>
+        <p class="contact-fallback" id="contact-fallback" hidden>Message me through my OnlineJobs.ph profile and I will reply with next steps.</p>
+      </div>
+      <div class="qr-row">
+        <a class="qr-card" href="https://wa.me/639610166249?text=Hi%20Cris%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">
+          <img src="assets/qr-whatsapp.svg" width="180" height="180" alt="QR code that opens a WhatsApp chat with Cris">
+          <span class="k">Scan to WhatsApp me</span>
+        </a>
+        <a class="qr-card" href="mailto:crismarcalanogajr@gmail.com?subject=Saw%20your%20portfolio">
+          <img src="assets/qr-email.svg" width="180" height="180" alt="QR code that opens a new email to Cris">
+          <span class="k">Scan to email me</span>
+        </a>
+      </div>
+    </div>
+    <div class="corners bottom"><span>© <span id="year">2026</span> Crismar Calanoga Jr</span><span>Automation and content systems</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ============ EDIT THIS SECTION ============ */
+// Your contact links. Leave a value empty ("") to hide it.
+const PROFILE = {
+  whatsapp: "",     // leave empty to hide the number (the WhatsApp QR code still works)
+  email: "crismarcalanogajr@gmail.com",
+  onlinejobs: "",  // full link to your OnlineJobs.ph profile
+  linkedin: "",    // full link to your LinkedIn profile
+  github: ""       // full link to your GitHub profile
+};
+
+// Link to your IEEE paper. Leave empty to hide the button.
+const PAPER_URL = "";
+
+// The two QR codes in the Contact section are images (assets/qr-whatsapp.svg and assets/qr-email.svg).
+// If your number or email changes, make new QR images too.
+
+// The four GoHighLevel diagrams are real client projects (anonymized).
+// Keep this false until the client has approved showing them in public.
+const SHOW_CLIENT_WORK = false;
+
+// Your own reels, videos and graphics. Put the files in the assets folder.
+// Example: { type: "video", src: "assets/listing-reel.mp4", title: "Listing reel", note: "Higgsfield and CapCut" }
+//          { type: "image", src: "assets/carousel-1.png", title: "Carousel", note: "Canva" }
+const MY_WORK = [];
+/* =========================================== */
+
+{
+  const safeUrl = (u, kind) => {
+    u = String(u || "").trim();
+    if (!u) return "";
+    if (kind === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u) ? "mailto:" + u : "";
+    if (kind === "whatsapp") { const d = u.replace(/\D/g, ""); return d.length >= 8 ? "https://wa.me/" + d : ""; }
+    return /^https?:\/\//i.test(u) ? u : "";
+  };
+  const pretty = (u) => u.replace(/^mailto:/, "").replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+
+  let shown = 0;
+  Object.keys(PROFILE).forEach((key) => {
+    const item = document.querySelector('.contact-item[data-key="' + key + '"]');
+    const url = safeUrl(PROFILE[key], key);
+    if (!item || !url) return;
+    const a = item.querySelector("a");
+    a.href = url;
+    a.textContent = key === "whatsapp" ? String(PROFILE[key]).trim() : pretty(url);
+    item.hidden = false;
+    shown++;
+  });
+  if (!shown) document.getElementById("contact-fallback").hidden = false;
+
+  const paper = safeUrl(PAPER_URL, "url");
+  if (paper) { const p = document.getElementById("paper-link"); p.href = paper; p.hidden = false; }
+
+  if (SHOW_CLIENT_WORK) document.getElementById("client-work").hidden = false;
+
+  if (MY_WORK.length) {
+    const grid = document.getElementById("my-work-grid");
+    MY_WORK.forEach((w) => {
+      if (!w || !w.src || /^(javascript|data):/i.test(w.src)) return;
+      const fig = document.createElement("figure");
+      fig.className = "figure";
+      if (w.type === "video") {
+        const v = document.createElement("video");
+        v.controls = true; v.preload = "metadata"; v.playsInline = true; v.src = w.src;
+        if (w.title) v.setAttribute("aria-label", w.title);
+        fig.appendChild(v);
+      } else {
+        const link = document.createElement("a");
+        link.className = "print"; link.href = w.src; link.target = "_blank"; link.rel = "noopener";
+        const img = document.createElement("img");
+        img.loading = "lazy"; img.alt = w.title || ""; img.src = w.src;
+        link.appendChild(img); fig.appendChild(link);
+      }
+      const cap = document.createElement("figcaption");
+      cap.textContent = w.title || "";
+      if (w.note) { const s = document.createElement("span"); s.textContent = " · " + w.note; cap.appendChild(s); }
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+    document.getElementById("my-work").hidden = false;
+  }
+
+  const reel = document.getElementById("engine-reel");
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reel && !calm && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (document.documentElement.classList.contains("motion-paused")) return;
+      if (e.isIntersecting) reel.play().catch(() => {}); else reel.pause();
+    }), { threshold: 0.4 });
+    io.observe(reel);
+  }
+  document.getElementById("year").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
