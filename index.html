@@ -185,7 +185,20 @@ section.block { padding: 96px 0; }
 .feature .col, .wide .col { display: flex; flex-direction: column; gap: 16px; }
 .ruled > article.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; }
 .wide .built li::marker { color: var(--steel); }
-.ruled > article.project:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ruled > article.full { grid-column: 1 / -1; }
+
+/* galleries inside light project cards */
+.case-gallery { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 20px; border-top: 1px solid rgba(102,116,144,.35); padding-top: 32px; margin-top: 8px; min-width: 0; }
+.case-gallery .eg-note { color: var(--steel); }
+.shots { display: grid; gap: 20px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.shot-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.shot-fig a { display: block; background: #fff; border: 1px solid rgba(102,116,144,.35); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 24px -18px rgba(25,33,59,.45); transition: transform .2s; }
+.shot-fig a:hover, .shot-fig a:focus-visible { transform: translateY(-3px); }
+.shot-fig img { display: block; width: 100%; height: auto; }
+.shots.tall img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
+.shots.wide2 img { aspect-ratio: 1400 / 832; object-fit: contain; object-position: top; background: #fff; }
+.shot-fig figcaption { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; line-height: 1.45; color: var(--steel-ink); }
+.shot-fig figcaption b { font-weight: 500; color: var(--midnight); }
 .built { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
 .built li::marker { color: var(--powder); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -300,6 +313,8 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
   .reel-frame { max-width: 260px; }
   .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .ruled { grid-template-columns: minmax(0, 1fr); }
+  .shots.tall { --cols: 3 !important; }
+  .shots.wide2 { --cols: 1 !important; }
   .skills li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .skills .proof { grid-column: 1 / -1; }
   .polaroids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -310,6 +325,7 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
   .contact-grid, .polaroids { grid-template-columns: minmax(0, 1fr); }
   .polaroids { max-width: 360px; margin-inline: auto; }
   .ruled > article, .ruled > article.feature { padding: 28px 22px; }
+  .shots.tall { --cols: 2 !important; }
   .card { padding: 28px 24px; }
   .report { padding: 28px 24px; transform: none; }
   .paper-card { padding: 28px 22px; }
@@ -478,7 +494,7 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
       <article class="card">
         <span class="num" aria-hidden="true">A</span>
         <h3 class="pull">CRM &amp; automation</h3>
-        <p>Lead capture and routing, follow-ups that stop on reply or booking, email and SMS reminders, AI lead capture from Instagram DMs and nurture series in GoHighLevel and Follow Up Boss, connected with n8n, Zapier, Google Apps Script and webhooks.</p>
+        <p>Lead capture and routing, follow-ups that stop on reply or booking, email and SMS reminders, AI lead capture from Instagram DMs and nurture series in GoHighLevel, Lofty and Follow Up Boss, connected with n8n, Zapier, Google Apps Script and webhooks.</p>
       </article>
       <article class="card">
         <span class="num" aria-hidden="true">B</span>
@@ -498,7 +514,7 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
   <div class="wrap">
     <div class="corners"><span>03 · Selected work</span><span>Systems I have built and run</span></div>
     <h2 class="display" id="work-title">Selected <span class="sel">work</span></h2>
-    <div class="corners"><span>07 projects</span><span>Client names left out on purpose</span></div>
+    <div class="corners"><span>08 projects</span><span>Client names left out on purpose</span></div>
   </div>
 </section>
 
@@ -607,14 +623,61 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
             <li>Booking confirmations for four markets, SMS reminders the day before and one hour before, and a no-show email and text</li>
             <li>A pipeline opportunity found or created for every booked call</li>
             <li>An Instagram comment-to-DM flow: Conversation AI carries the chat, captures the email address and starts a 7-day email sequence</li>
+            <li>That 7-day sequence for a "1 listing, 10 contents" lead magnet: the guide, a content planner, scroll-stopping hooks, AI prompts, lead magnet ideas, a seller email campaign and a book-a-call email</li>
             <li>Webhooks that deliver resources by SMS and send invoice data to an outside system</li>
             <li>One-minute test copies of every sequence, so the team could test end to end without emailing real prospects</li>
           </ul>
         </div>
+              <div class="case-gallery">
+          <div class="eg-head"><span class="label">Inside the build</span><span class="eg-note">Brand names are blurred on purpose.</span></div>
+          <div class="shots tall" style="--cols:5">
+            <figure class="shot-fig"><a href="assets/ghl/workflow-7-day-sequence.webp" target="_blank" rel="noopener"><img src="assets/ghl/workflow-7-day-sequence.webp" width="650" height="1993" loading="lazy" decoding="async" alt="GoHighLevel workflow: a tag or a form submission starts seven emails, one a day, with a wait between each, ending with a book-a-call email."></a><figcaption><b>Workflow</b> · the 7-day email sequence</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/ghl/workflow-instagram-dm.webp" target="_blank" rel="noopener"><img src="assets/ghl/workflow-instagram-dm.webp" width="680" height="1202" loading="lazy" decoding="async" alt="GoHighLevel workflow: an Instagram comment triggers a DM, then Conversation AI chats; on email capture it sends a DM, adds a tag and enrolls the contact in the 7-day sequence, with timeout and no-match paths."></a><figcaption><b>Workflow</b> · Instagram comment to DM with Conversation AI</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/ghl/email-lead-guide.webp" target="_blank" rel="noopener"><img src="assets/ghl/email-lead-guide.webp" width="900" height="2067" loading="lazy" decoding="async" alt="Day 1 email with the subject Your Lead Generation Guide Is Inside, offering a download of the 1 listing, 10 contents guide and a book-a-call button."></a><figcaption><b>Day 1 email</b> · Your Lead Generation Guide Is Inside</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/ghl/email-content-planner.webp" target="_blank" rel="noopener"><img src="assets/ghl/email-content-planner.webp" width="900" height="2966" loading="lazy" decoding="async" alt="Day 2 email with the subject Plan a Week of Content in Under an Hour, listing ten pieces of content one home tour can become and linking a content planning worksheet."></a><figcaption><b>Day 2 email</b> · Plan a Week of Content in Under an Hour</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/ghl/email-prompt-library.webp" target="_blank" rel="noopener"><img src="assets/ghl/email-prompt-library.webp" width="900" height="2836" loading="lazy" decoding="async" alt="Day 4 email with the subject Your Free Realtor AI Prompt Library, offering 20 ChatGPT prompts for Realtors."></a><figcaption><b>Day 4 email</b> · Your Free Realtor AI Prompt Library</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project wide" id="lofty-programs">
+        <div class="col">
+          <span class="label">Project 05 · Lofty</span>
+          <h3>CRM and marketing programs for a real estate brokerage</h3>
+          <p>Five months of CRM and marketing work for a brokerage team in Lofty, delivered through an agency and closed out with a 27-page hand-over: the process for each program, its status, the campaign designs and the files.</p>
+          <ul class="tags" aria-label="Tools"><li>Lofty Smart Plans</li><li>Zapier</li><li>Fello</li><li>RedX</li><li>PropStream</li><li>RPR</li><li>Canva</li></ul>
+          <p class="status"><b>STATUS</b>Completed and handed over in October 2026.</p>
+        </div>
+        <div class="col">
+          <span class="label plain">What I built</span>
+          <ul class="built">
+            <li>A CMA campaign for about 200 nurture leads: a CMA email sent as each agent, a next-day text asking for the loan balance, a net sheet when they share it, and a call booked with the agent</li>
+            <li>A 45-day expired listings campaign: a Lofty Smart Plan (email, newsletter and SMS) and eleven print pieces, from a Day 1 relaunch package to six follow-up letters</li>
+            <li>The process and marketing plan for an off-market property list: same-day logging, alerts to investors or matching buyers, a next-day text and a call within three days</li>
+            <li>Buyer webinar Smart Plans for three markets</li>
+            <li>A Lofty to Fello sync through Zapier, and a clean-up of about 678 Lofty tags</li>
+            <li>A daily MLS to RedX import of expired listings, and comparable research for nine finished CMAs</li>
+          </ul>
+        </div>
+        <div class="case-gallery">
+          <div class="eg-head"><span class="label">Inside the programs</span><span class="eg-note">Client name, contacts and locations are blurred on purpose.</span></div>
+          <div class="shots wide2" style="--cols:2">
+            <figure class="shot-fig"><a href="assets/lofty/cma-flow.webp" target="_blank" rel="noopener"><img src="assets/lofty/cma-flow.webp" width="1400" height="804" loading="lazy" decoding="async" alt="Process diagram of the CMA campaign: target nurture leads, prepare the CMA, Day 0 CMA email, Day 1 text asking for the loan balance, then a net sheet email and an agent call if the balance is shared."></a><figcaption><b>Process</b> · CMA campaign, from email to agent call</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/lofty/offmarket-flow.webp" target="_blank" rel="noopener"><img src="assets/lofty/offmarket-flow.webp" width="1400" height="832" loading="lazy" decoding="async" alt="Process diagram of the off-market list: a property is logged the same day, published to a password-protected page, sent to investors or matching buyers, then followed by a text and a call within three days."></a><figcaption><b>Process</b> · off-market list, logged and sent within a day</figcaption></figure>
+          </div>
+          <div class="shots tall" style="--cols:6">
+            <figure class="shot-fig"><a href="assets/lofty/design-relaunch-plan.webp" target="_blank" rel="noopener"><img src="assets/lofty/design-relaunch-plan.webp" width="1000" height="1294" loading="lazy" decoding="async" alt="Day 1 print piece: The Relaunch Plan, comparing what held the last listing back with what changes in a relaunch."></a><figcaption><b>Day 1</b> · Relaunch plan</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/lofty/design-sales-letter.webp" target="_blank" rel="noopener"><img src="assets/lofty/design-sales-letter.webp" width="1000" height="1294" loading="lazy" decoding="async" alt="Day 1 print piece: a sales letter with a local market snapshot and the case for a relaunch."></a><figcaption><b>Day 1</b> · Sales letter</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/lofty/design-roadmap.webp" target="_blank" rel="noopener"><img src="assets/lofty/design-roadmap.webp" width="1000" height="1294" loading="lazy" decoding="async" alt="Day 1 print piece: a six-step relaunch roadmap from strategy session to closing."></a><figcaption><b>Day 1</b> · Relaunch roadmap</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/lofty/design-letter-1.webp" target="_blank" rel="noopener"><img src="assets/lofty/design-letter-1.webp" width="1000" height="1294" loading="lazy" decoding="async" alt="Day 3 letter: It Wasn't Your Home, naming presentation, promotion and price as the three causes."></a><figcaption><b>Day 3</b> · Letter 1</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/lofty/design-letter-2.webp" target="_blank" rel="noopener"><img src="assets/lofty/design-letter-2.webp" width="1000" height="1294" loading="lazy" decoding="async" alt="Day 6 letter: Two Paths from Here, comparing relisting as before with relaunching with a plan."></a><figcaption><b>Day 6</b> · Letter 2</figcaption></figure>
+            <figure class="shot-fig"><a href="assets/lofty/design-letter-3.webp" target="_blank" rel="noopener"><img src="assets/lofty/design-letter-3.webp" width="1000" height="1294" loading="lazy" decoding="async" alt="Day 14 letter: The First Days Set the Price, with a chart of buyer attention over a listing's life."></a><figcaption><b>Day 14</b> · Letter 3</figcaption></figure>
+          </div>
+        </div>
       </article>
 
       <article class="project" id="follow-up-boss">
-        <span class="label">Project 05 · Follow Up Boss</span>
+        <span class="label">Project 06 · Follow Up Boss</span>
         <h3>CRM management for a real estate agent</h3>
         <p>Managed a real estate agent's Follow Up Boss CRM for more than a year, including lead management and turning messy workflows into clean steps.</p>
         <ul class="tags" aria-label="Tools"><li>Follow Up Boss</li></ul>
@@ -622,15 +685,15 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
       </article>
 
       <article class="project" id="meteo">
-        <span class="label">Project 06 · Meteo</span>
+        <span class="label">Project 07 · Meteo</span>
         <h3>Order-ahead coffee app</h3>
         <p>My own pick-up ordering app for a café brand. Customers sign in with an emailed code, new accounts get a buy-one-get-one voucher for their first order (valid for 10 days), and referrals reward both people. Delivery and payment come later.</p>
         <ul class="tags" aria-label="Tools"><li>Supabase</li></ul>
         <p class="status"><b>STATUS</b>In progress.</p>
       </article>
 
-      <article class="project" id="ai-ops">
-        <span class="label">Project 07 · AI operations</span>
+      <article class="project full" id="ai-ops">
+        <span class="label">Project 08 · AI operations</span>
         <h3>An AI operations team</h3>
         <p>A team of Claude agents with one chief of operations and a supervisor for each lane: inbox triage and drafting, meeting follow-ups, filing notes and deliverables to a Drive vault, CRM data work, listing marketing, client reporting and quality checks.</p>
         <ul class="tags" aria-label="Tools"><li>Claude</li><li>Gmail</li><li>Slack</li><li>Google Drive</li><li>Fathom</li></ul>
@@ -691,11 +754,14 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
       <h2 class="headline">What I use, and where you can see it.</h2>
     </div>
     <ul class="skills">
-      <li><span class="area">Workflow automation</span><span>n8n, Zapier, Google Apps Script</span><span class="proof">GoHighLevel CRM automation, AI operations team</span></li>
-      <li><span class="area">CRM setup and automation</span><span>GoHighLevel workflows, calendars, forms and custom fields; Follow Up Boss</span><span class="proof">GoHighLevel intake and booking system, Follow Up Boss CRM management</span></li>
-      <li><span class="area">Email and SMS sequences</span><span>GoHighLevel, with SMS consent on forms</span><span class="proof">Follow-ups, booking reminders, 7-day content sequence</span></li>
+      <li><span class="area">Workflow automation</span><span>n8n, Zapier, Google Apps Script</span><span class="proof">GoHighLevel CRM automation, Lofty to Fello sync, AI operations team</span></li>
+      <li><span class="area">CRM setup and automation</span><span>GoHighLevel workflows, calendars, forms and custom fields; Lofty Smart Plans; Follow Up Boss</span><span class="proof">GoHighLevel intake and booking system, Lofty brokerage programs, Follow Up Boss CRM management</span></li>
+      <li><span class="area">Email and SMS sequences</span><span>GoHighLevel, with SMS consent on forms</span><span class="proof">Follow-ups, booking reminders, 7-day content sequence, CMA and expired listings campaigns</span></li>
       <li><span class="area">AI-assisted lead capture</span><span>GoHighLevel Conversation AI, Instagram DMs</span><span class="proof">Instagram comment-to-DM flow</span></li>
       <li><span class="area">Webhooks and integration</span><span>GoHighLevel webhooks</span><span class="proof">Invoice webhook, SMS resource delivery</span></li>
+      <li><span class="area">Real estate data tools</span><span>RPR, PropStream, Bright MLS, RedX, Fello</span><span class="proof">CMA campaign, daily expired listings import</span></li>
+      <li><span class="area">Print and campaign design</span><span>Letters, relaunch packages, brochures</span><span class="proof">45-day expired listings campaign (11 pieces)</span></li>
+      <li><span class="area">Process documentation</span><span>Flow diagrams, campaign plans, status tables</span><span class="proof">27-page Lofty programs hand-over</span></li>
       <li><span class="area">Testing and rollout</span><span>Time-compressed test copies, live flows paused during tests</span><span class="proof">GoHighLevel intake and booking system</span></li>
       <li><span class="area">AI content pipelines</span><span>Claude, Python, Playwright</span><span class="proof">Content engine, listing engine</span></li>
       <li><span class="area">AI image and video generation</span><span>Higgsfield (Seedance 2.5, GPT Image 2.6)</span><span class="proof">Content engine, Advent series</span></li>
