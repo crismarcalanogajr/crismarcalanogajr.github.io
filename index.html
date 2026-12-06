@@ -182,7 +182,10 @@ section.block { padding: 96px 0; }
 .feature .label::after { background: var(--powder); }
 .feature p, .feature li { color: var(--mist); }
 .feature h3 { font-size: clamp(28px, 3vw, 36px); }
-.feature .col { display: flex; flex-direction: column; gap: 16px; }
+.feature .col, .wide .col { display: flex; flex-direction: column; gap: 16px; }
+.ruled > article.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; }
+.wide .built li::marker { color: var(--steel); }
+.ruled > article.project:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .built { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
 .built li::marker { color: var(--powder); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -289,7 +292,7 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
 
 @media (max-width: 1200px) { .contact .stack { display: none; } .shot .note { display: none; } }
 @media (max-width: 960px) {
-  .hero-grid, .about-grid, .how-grid, .ruled > article.feature { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .about-grid, .how-grid, .ruled > article.feature, .ruled > article.wide { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { gap: 56px; }
   .shot { order: -1; width: min(100%, 300px); justify-self: start; margin-left: 16px; }
   .contact-body { grid-template-columns: minmax(0, 1fr); }
@@ -475,7 +478,7 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
       <article class="card">
         <span class="num" aria-hidden="true">A</span>
         <h3 class="pull">CRM &amp; automation</h3>
-        <p>Lead capture, tags and pipelines, follow-ups that stop on reply or booking, reminders and nurture series in GoHighLevel and Follow Up Boss, connected with n8n, Zapier and Google Apps Script.</p>
+        <p>Lead capture and routing, follow-ups that stop on reply or booking, email and SMS reminders, AI lead capture from Instagram DMs and nurture series in GoHighLevel and Follow Up Boss, connected with n8n, Zapier, Google Apps Script and webhooks.</p>
       </article>
       <article class="card">
         <span class="num" aria-hidden="true">B</span>
@@ -588,12 +591,26 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
         <p class="status"><b>STATUS</b>Working prototype, run end to end on one listing.</p>
       </article>
 
-      <article class="project" id="lead-to-call">
-        <span class="label">Project 04 · GoHighLevel</span>
-        <h3>Lead-to-booked-call system</h3>
-        <p>Seven entry points feeding tags and pipelines, an intro email with follow-ups that stop on reply or booking, appointment reminders, a no-show reschedule flow and a 10-email nurture series.</p>
-        <ul class="tags" aria-label="Tools"><li>GoHighLevel</li></ul>
-        <p class="status"><b>STATUS</b>Delivered for a client.</p>
+      <article class="project wide" id="lead-to-call">
+        <div class="col">
+          <span class="label">Project 04 · GoHighLevel</span>
+          <h3>CRM automation for a real estate operations business</h3>
+          <p>Lead intake, follow-up, booking and content delivery automations in GoHighLevel, with routing for several markets, SMS and email, and AI-assisted lead capture from Instagram. About 33 workflows in one account, plus the calendars, forms, custom fields and tags that feed them.</p>
+          <ul class="tags" aria-label="Tools"><li>GoHighLevel</li><li>Conversation AI</li><li>Instagram DMs</li><li>SMS</li><li>Webhooks</li></ul>
+          <p class="status"><b>STATUS</b>Intake and booking system built and in testing with the client team. Content funnel and Instagram flow in use.</p>
+        </div>
+        <div class="col">
+          <span class="label plain">What I built</span>
+          <ul class="built">
+            <li>Lead intake that tags each lead by market, including leads who work in several states, and routes it to a team owner</li>
+            <li>An intro email and three timed follow-ups that stop the moment a prospect books</li>
+            <li>Booking confirmations for four markets, SMS reminders the day before and one hour before, and a no-show email and text</li>
+            <li>A pipeline opportunity found or created for every booked call</li>
+            <li>An Instagram comment-to-DM flow: Conversation AI carries the chat, captures the email address and starts a 7-day email sequence</li>
+            <li>Webhooks that deliver resources by SMS and send invoice data to an outside system</li>
+            <li>One-minute test copies of every sequence, so the team could test end to end without emailing real prospects</li>
+          </ul>
+        </div>
       </article>
 
       <article class="project" id="follow-up-boss">
@@ -674,9 +691,12 @@ video { width: 100%; border-radius: var(--radius-sm); background: var(--midnight
       <h2 class="headline">What I use, and where you can see it.</h2>
     </div>
     <ul class="skills">
-      <li><span class="area">Workflow automation</span><span>n8n, Zapier, Google Apps Script</span><span class="proof">Lead-to-booked-call system, AI operations team</span></li>
-      <li><span class="area">CRM setup and automation</span><span>GoHighLevel, Follow Up Boss</span><span class="proof">Lead-to-booked-call system, CRM management</span></li>
-      <li><span class="area">Email nurture and sequences</span><span>GoHighLevel</span><span class="proof">10-email nurture, follow-ups that stop on reply or booking</span></li>
+      <li><span class="area">Workflow automation</span><span>n8n, Zapier, Google Apps Script</span><span class="proof">GoHighLevel CRM automation, AI operations team</span></li>
+      <li><span class="area">CRM setup and automation</span><span>GoHighLevel workflows, calendars, forms and custom fields; Follow Up Boss</span><span class="proof">GoHighLevel intake and booking system, Follow Up Boss CRM management</span></li>
+      <li><span class="area">Email and SMS sequences</span><span>GoHighLevel, with SMS consent on forms</span><span class="proof">Follow-ups, booking reminders, 7-day content sequence</span></li>
+      <li><span class="area">AI-assisted lead capture</span><span>GoHighLevel Conversation AI, Instagram DMs</span><span class="proof">Instagram comment-to-DM flow</span></li>
+      <li><span class="area">Webhooks and integration</span><span>GoHighLevel webhooks</span><span class="proof">Invoice webhook, SMS resource delivery</span></li>
+      <li><span class="area">Testing and rollout</span><span>Time-compressed test copies, live flows paused during tests</span><span class="proof">GoHighLevel intake and booking system</span></li>
       <li><span class="area">AI content pipelines</span><span>Claude, Python, Playwright</span><span class="proof">Content engine, listing engine</span></li>
       <li><span class="area">AI image and video generation</span><span>Higgsfield (Seedance 2.5, GPT Image 2.6)</span><span class="proof">Content engine, Advent series</span></li>
       <li><span class="area">Video editing and motion</span><span>FFmpeg, HyperFrames</span><span class="proof">Content engine reels</span></li>
